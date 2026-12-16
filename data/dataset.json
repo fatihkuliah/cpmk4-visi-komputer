@@ -6,65 +6,137 @@
     "ring": 24
   },
   "photos": {
-    "F01": {"image": "01_tanaman.jpg", "frame": "01_nrp.jpg", "fine_edge": true},
-    "F02": {"image": "02_boneka.jpg", "frame": "02_nrp.jpg", "fine_edge": true},
-    "F03": {"image": "03_botol.jpg", "frame": "03_nrp.jpg", "fine_edge": false},
-    "F04": {"image": "04_sepatu.jpg", "frame": "04_nrp.jpg", "fine_edge": false},
-    "F05": {"image": "05_produk.jpg", "frame": "05_nrp.jpg", "fine_edge": false},
-    "B01": {"image": "06_latar_taman.jpg", "frame": "06_nrp.jpg", "fine_edge": false},
-    "B02": {"image": "07_latar_teras.jpg", "frame": "07_nrp.jpg", "fine_edge": false},
-    "B03": {"image": "08_latar_polos.jpg", "frame": "08_nrp.jpg", "fine_edge": false},
-    "B04": {"image": "09_latar_acuan_kosong.jpg", "frame": "09_nrp.jpg", "fine_edge": false},
-    "R01": {"image": "10_acuan_produk.jpg", "frame": "10_nrp.jpg", "fine_edge": false}
+    "F01": {
+      "image": "IMG_20261216_104642.jpg",
+      "frame": "IMG_20261216_104646.jpg",
+      "fine_edge": true,
+      "label": "boneka"
+    },
+    "F02": {
+      "image": "IMG_20261216_105252.jpg",
+      "frame": "IMG_20261216_105305.jpg",
+      "fine_edge": true,
+      "label": "gitar"
+    },
+    "F03": {
+      "image": "IMG_20261216_104728.jpg",
+      "frame": "IMG_20261216_104736.jpg",
+      "fine_edge": false,
+      "label": "botol"
+    },
+    "F04": {
+      "image": "IMG_20261216_105636.jpg",
+      "frame": "IMG_20261216_105644.jpg",
+      "fine_edge": false,
+      "label": "speaker"
+    },
+    "F05": {
+      "image": "IMG_20261216_105738.jpg",
+      "frame": "IMG_20261216_105748.jpg",
+      "fine_edge": false,
+      "label": "dripper"
+    },
+    "B01": {
+      "image": "IMG_20261216_105315.jpg",
+      "frame": "IMG_20261216_105340.jpg",
+      "fine_edge": false,
+      "label": "latar_dinding"
+    },
+    "B02": {
+      "image": "IMG_20261216_110439.jpg",
+      "frame": "IMG_20261216_110442.jpg",
+      "fine_edge": false,
+      "label": "boneka_luar"
+    },
+    "B03": {
+      "image": "IMG_20261216_110517.jpg",
+      "frame": "IMG_20261216_110521.jpg",
+      "fine_edge": false,
+      "label": "dripper_luar"
+    },
+    "B04": {
+      "image": "IMG_20261216_110617.jpg",
+      "frame": "IMG_20261216_110633.jpg",
+      "fine_edge": false,
+      "label": "parfum"
+    },
+    "R01": {
+      "image": "IMG_20261216_111327.jpg",
+      "frame": "IMG_20261216_111352.jpg",
+      "fine_edge": false,
+      "label": "keyboard"
+    }
   },
   "cases": [
     {
-      "id": "tanaman",
-      "source": "F01",
-      "background": "B01",
-      "lighting_mismatch": true,
-      "trimap": "tanaman_trimap.png",
-      "placement": null,
-      "zoom": [400, 260, 230, 190],
-      "alpha_gt": {"file": "tanaman_alpha_gt.png", "xy": [300, 180]}
-    },
-    {
       "id": "boneka",
-      "source": "F02",
+      "source": "F01",
       "background": "B02",
       "lighting_mismatch": true,
       "trimap": "boneka_trimap.png",
       "placement": null,
-      "zoom": [400, 260, 230, 190],
-      "alpha_gt": {"file": "boneka_alpha_gt.png", "xy": [300, 180]}
+      "zoom": [
+        350,
+        350,
+        500,
+        600
+      ]
+    },
+    {
+      "id": "gitar",
+      "source": "F02",
+      "background": "B01",
+      "lighting_mismatch": false,
+      "trimap": "gitar_trimap.png",
+      "placement": null,
+      "zoom": [
+        350,
+        350,
+        500,
+        600
+      ]
     },
     {
       "id": "botol",
       "source": "F03",
-      "background": "B03",
+      "background": "B01",
       "lighting_mismatch": false,
       "trimap": "botol_trimap.png",
       "placement": null,
-      "zoom": [400, 260, 230, 190]
+      "zoom": [
+        350,
+        350,
+        500,
+        600
+      ]
     },
     {
-      "id": "sepatu",
+      "id": "speaker",
       "source": "F04",
-      "background": "B03",
+      "background": "B01",
       "lighting_mismatch": false,
-      "trimap": "sepatu_trimap.png",
+      "trimap": "speaker_trimap.png",
       "placement": null,
-      "zoom": [400, 260, 230, 190]
+      "zoom": [
+        350,
+        350,
+        500,
+        600
+      ]
     },
     {
-      "id": "produk_acuan",
+      "id": "dripper",
       "source": "F05",
-      "background": "B04",
-      "reference": "R01",
-      "lighting_mismatch": false,
-      "trimap": "produk_trimap.png",
+      "background": "B03",
+      "lighting_mismatch": true,
+      "trimap": "dripper_trimap.png",
       "placement": null,
-      "zoom": [400, 260, 230, 190]
+      "zoom": [
+        350,
+        350,
+        500,
+        600
+      ]
     }
   ]
 }

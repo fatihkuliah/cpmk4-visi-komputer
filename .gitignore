@@ -11,3 +11,6 @@ output/
 .DS_Store
 ~$*
 /Tugas_CPMK4_Visi_Komputer.pdf
+
+# Arsip foto asli tetap lokal
+/data/*.zip
