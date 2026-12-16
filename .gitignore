@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+output/
+.cache/
+*.pth
+*.pt
+*.ckpt
+.DS_Store
+~$*
+/Tugas_CPMK4_Visi_Komputer.pdf
