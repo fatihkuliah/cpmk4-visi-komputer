@@ -1,0 +1,70 @@
+{
+  "settings": {
+    "max_side": 1200,
+    "levels": 4,
+    "feather": 1.5,
+    "ring": 24
+  },
+  "photos": {
+    "F01": {"image": "01_tanaman.jpg", "frame": "01_nrp.jpg", "fine_edge": true},
+    "F02": {"image": "02_boneka.jpg", "frame": "02_nrp.jpg", "fine_edge": true},
+    "F03": {"image": "03_botol.jpg", "frame": "03_nrp.jpg", "fine_edge": false},
+    "F04": {"image": "04_sepatu.jpg", "frame": "04_nrp.jpg", "fine_edge": false},
+    "F05": {"image": "05_produk.jpg", "frame": "05_nrp.jpg", "fine_edge": false},
+    "B01": {"image": "06_latar_taman.jpg", "frame": "06_nrp.jpg", "fine_edge": false},
+    "B02": {"image": "07_latar_teras.jpg", "frame": "07_nrp.jpg", "fine_edge": false},
+    "B03": {"image": "08_latar_polos.jpg", "frame": "08_nrp.jpg", "fine_edge": false},
+    "B04": {"image": "09_latar_acuan_kosong.jpg", "frame": "09_nrp.jpg", "fine_edge": false},
+    "R01": {"image": "10_acuan_produk.jpg", "frame": "10_nrp.jpg", "fine_edge": false}
+  },
+  "cases": [
+    {
+      "id": "tanaman",
+      "source": "F01",
+      "background": "B01",
+      "lighting_mismatch": true,
+      "trimap": "tanaman_trimap.png",
+      "placement": null,
+      "zoom": [400, 260, 230, 190],
+      "alpha_gt": {"file": "tanaman_alpha_gt.png", "xy": [300, 180]}
+    },
+    {
+      "id": "boneka",
+      "source": "F02",
+      "background": "B02",
+      "lighting_mismatch": true,
+      "trimap": "boneka_trimap.png",
+      "placement": null,
+      "zoom": [400, 260, 230, 190],
+      "alpha_gt": {"file": "boneka_alpha_gt.png", "xy": [300, 180]}
+    },
+    {
+      "id": "botol",
+      "source": "F03",
+      "background": "B03",
+      "lighting_mismatch": false,
+      "trimap": "botol_trimap.png",
+      "placement": null,
+      "zoom": [400, 260, 230, 190]
+    },
+    {
+      "id": "sepatu",
+      "source": "F04",
+      "background": "B03",
+      "lighting_mismatch": false,
+      "trimap": "sepatu_trimap.png",
+      "placement": null,
+      "zoom": [400, 260, 230, 190]
+    },
+    {
+      "id": "produk_acuan",
+      "source": "F05",
+      "background": "B04",
+      "reference": "R01",
+      "lighting_mismatch": false,
+      "trimap": "produk_trimap.png",
+      "placement": null,
+      "zoom": [400, 260, 230, 190]
+    }
+  ]
+}
