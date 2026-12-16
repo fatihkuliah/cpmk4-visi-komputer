@@ -28,6 +28,17 @@ python run_all.py download-weights
 
 Perintah terakhir mengunduh AlexNet untuk LPIPS satu kali, sekitar 233 MiB. PyMatting menjalankan closed-form pada CPU. Bobot LPIPS hanya dipakai untuk evaluasi dan disimpan di cache Torch. Untuk Windows, aktifkan venv dengan `.venv\Scripts\Activate.ps1` di PowerShell.
 
+### Notebook visual
+
+Buka [Matting_Compositing.ipynb](Matting_Compositing.ipynb) untuk melihat alur dari trimap dan alpha matte hingga komposit, zoom, metrik, dan ablation.
+
+```bash
+uv pip install jupyterlab
+jupyter lab Matting_Compositing.ipynb
+```
+
+Jalankan **Run All** dari kernel Python 3.12 proyek. Notebook terbuka dengan contoh sintetis. Untuk melihat foto sendiri, ubah `CASE_ID` sesuai manifest setelah menyiapkan foto, trimap, dan anotasi. Gunakan `python run_all.py` untuk menghasilkan laporan lengkap semua kasus.
+
 ### Eksperimen dengan foto personal
 
 Siapkan **10 foto asli minimum + satu frame NRP bertanggal per foto** dengan EXIF asli di `data/raw/`. Lihat [daftar pemotretan dan panduan anotasi](docs/PENGAMBILAN_DATA.md). Manifest [data/dataset.json](data/dataset.json) berisi rencana 10 foto dan lima kasus. Sesuaikan nama, kondisi foto, koordinat zoom dan anotasi, serta penempatan berdasarkan hasil pemotretan. Masukkan trimap manual dan dua anotasi alpha 200 × 200 di `data/annotations/`. Foto eksternal, jika diperlukan sebagai pembanding tambahan, harus berawalan `ext_`.
