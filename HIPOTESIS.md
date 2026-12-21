@@ -12,3 +12,5 @@ Skenario usulan ialah memindahkan tanaman berdaun halus, boneka berbulu, dan pro
 | H4 | Alpha pada crop yang tepi halusnya kontras terhadap latar sumber akan memiliki MSE unknown lebih rendah daripada crop bertepi halus dengan warna FG/BG serupa. | Buat dua anotasi alpha independen berukuran 200 × 200. Catat SAD, MSE, jumlah piksel unknown, dan inspeksi kesalahan lokal. |
 
 Setelah eksperimen, masukkan bukti dan status setiap hipotesis ke slide 10. Jika referensi atau hasilnya tidak memadai untuk suatu klaim, jelaskan keterbatasannya.
+
+**Catatan 21 Desember 2026.** Objek akhir berbeda dari skenario usulan: tanaman diganti boneka unta, boneka burung berbulu panjang, dan mahkota berbulu; produk tepi tegas berupa rubik dan tumbler. Isi H1–H4 tidak diubah setelah pemotretan.
