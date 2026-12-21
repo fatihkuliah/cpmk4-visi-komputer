@@ -1,0 +1,177 @@
+{
+  "settings": {
+    "max_side": 1200,
+    "levels": 4,
+    "feather": 1.5,
+    "ring": 24
+  },
+  "photos": {
+    "F01": {
+      "image": "01_unta.jpg",
+      "frame": "01_unta_nrp.jpg",
+      "fine_edge": true,
+      "label": "unta"
+    },
+    "F02": {
+      "image": "02_burung.jpg",
+      "frame": "02_burung_nrp.jpg",
+      "fine_edge": true,
+      "label": "burung"
+    },
+    "F03": {
+      "image": "03_rubik.jpg",
+      "frame": "03_rubik_nrp.jpg",
+      "fine_edge": false,
+      "label": "rubik"
+    },
+    "F04": {
+      "image": "04_tumbler.jpg",
+      "frame": "04_tumbler_nrp.jpg",
+      "fine_edge": false,
+      "label": "tumbler"
+    },
+    "F05": {
+      "image": "09_mahkota_bulu.jpg",
+      "frame": "09_mahkota_bulu_nrp.jpg",
+      "fine_edge": true,
+      "label": "mahkota_bulu"
+    },
+    "B01": {
+      "image": "05_latar_roster.jpg",
+      "frame": "05_latar_roster_nrp.jpg",
+      "fine_edge": false,
+      "label": "latar_roster"
+    },
+    "B02": {
+      "image": "07_latar_meja_kosong.jpg",
+      "frame": "07_latar_meja_kosong_nrp.jpg",
+      "fine_edge": false,
+      "label": "latar_meja_kosong"
+    },
+    "B03": {
+      "image": "08_latar_sofa_kulit.jpg",
+      "frame": "08_latar_sofa_kulit_nrp.jpg",
+      "fine_edge": false,
+      "label": "latar_sofa_kulit"
+    },
+    "B04": {
+      "image": "10_latar_sofa_abu.jpg",
+      "frame": "10_latar_sofa_abu_nrp.jpg",
+      "fine_edge": false,
+      "label": "latar_sofa_abu"
+    },
+    "R01": {
+      "image": "06_acuan_tumbler_meja.jpg",
+      "frame": "06_acuan_tumbler_meja_nrp.jpg",
+      "fine_edge": false,
+      "label": "acuan_tumbler_meja"
+    }
+  },
+  "cases": [
+    {
+      "id": "unta",
+      "source": "F01",
+      "background": "B04",
+      "lighting_mismatch": true,
+      "trimap": "unta_trimap.png",
+      "placement": [
+        170,
+        476,
+        560
+      ],
+      "zoom": [
+        150,
+        450,
+        300,
+        300
+      ],
+      "alpha_gt": {
+        "file": "unta_alpha.png",
+        "xy": [
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "id": "burung",
+      "source": "F02",
+      "background": "B01",
+      "lighting_mismatch": true,
+      "trimap": "burung_trimap.png",
+      "placement": [
+        230,
+        677,
+        440
+      ],
+      "zoom": [
+        300,
+        600,
+        300,
+        300
+      ],
+      "alpha_gt": {
+        "file": "burung_alpha.png",
+        "xy": [
+          320,
+          340
+        ]
+      }
+    },
+    {
+      "id": "rubik",
+      "source": "F03",
+      "background": "B03",
+      "lighting_mismatch": false,
+      "trimap": "rubik_trimap.png",
+      "placement": [
+        300,
+        791,
+        220
+      ],
+      "zoom": [
+        260,
+        740,
+        300,
+        260
+      ]
+    },
+    {
+      "id": "tumbler",
+      "source": "F04",
+      "background": "B02",
+      "lighting_mismatch": false,
+      "trimap": "tumbler_trimap.png",
+      "placement": [
+        300,
+        185,
+        358
+      ],
+      "zoom": [
+        280,
+        170,
+        400,
+        300
+      ],
+      "reference": "R01"
+    },
+    {
+      "id": "mahkota",
+      "source": "F05",
+      "background": "B01",
+      "lighting_mismatch": true,
+      "trimap": "mahkota_trimap.png",
+      "placement": [
+        210,
+        422,
+        480
+      ],
+      "zoom": [
+        180,
+        440,
+        300,
+        300
+      ]
+    }
+  ]
+}
