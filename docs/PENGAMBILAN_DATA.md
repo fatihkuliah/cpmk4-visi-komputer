@@ -1,21 +1,23 @@
 # Pengambilan data dan anotasi
 
-## Daftar foto yang direncanakan
+## Daftar foto (dipotret 21 Desember 2026)
 
-Ini rencana pemotretan. Nama berkas mengikuti `data/dataset.json`. Sesuaikan nama, ekstensi, dan label kondisi dengan pemotretan yang benar-benar dilakukan.
+Semua foto diambil dengan HP 2209116AG pada 21 Desember 2026 pukul 14.41–15.00 WIB, dalam ruangan dan di area rumah. Tidak ada orang yang tampak kecuali tangan pemotret di beberapa frame NRP. Nama asli dari kamera tercatat di [data/DAFTAR_FOTO.csv](../data/DAFTAR_FOTO.csv). Dataset 16 Desember diarsipkan di `data/lama/` karena belum memiliki latar kosong untuk pasangan beracuan.
 
-| No. | Foto utama | Frame pendamping | Yang perlu dicari |
+| No. | Foto utama | Isi | Peran |
 | --- | --- | --- | --- |
-| 01 | `01_tanaman.jpg` | `01_nrp.jpg` | Tanaman dengan celah dan daun kecil, cahaya dalam ruang. Cari latar sumber yang sedikit serupa warna daun untuk satu contoh sulit. |
-| 02 | `02_boneka.jpg` | `02_nrp.jpg` | Boneka berbulu, cahaya lampu dalam ruang. Sisakan ruang untuk crop tepi bulu dengan latar kontras. |
-| 03 | `03_botol.jpg` | `03_nrp.jpg` | Botol opak dengan tepi tegas dan pantulan. |
-| 04 | `04_sepatu.jpg` | `04_nrp.jpg` | Sepatu dengan tekstur detail dan bidang yang menapak. |
-| 05 | `05_produk.jpg` | `05_nrp.jpg` | Produk kecil opak berwarna, dilihat dari sudut yang akan dipakai di foto 10. Foto di depan latar sumber yang mudah ditrimap. |
-| 06 | `06_latar_taman.jpg` | `06_nrp.jpg` | Latar taman ITS di luar ruang, pasangan 01. |
-| 07 | `07_latar_teras.jpg` | `07_nrp.jpg` | Teras dengan cahaya alami, pasangan 02. |
-| 08 | `08_latar_polos.jpg` | `08_nrp.jpg` | Bidang/meja dengan ruang kosong, pasangan 03 dan 04. |
-| 09 | `09_latar_acuan_kosong.jpg` | `09_nrp.jpg` | Adegan target tanpa produk, kamera diam, exposure/WB/fokus tetap. |
-| 10 | `10_acuan_produk.jpg` | `10_nrp.jpg` | Masukkan produk yang sama dengan foto 05 ke adegan 09. Pertahankan posisi kamera dan pengaturan. Foto ini jadi acuan. |
+| 01 | `01_unta.jpg` | Boneka unta berbulu pendek di meja putih | Sumber tepi halus |
+| 02 | `02_burung.jpg` | Boneka burung merah berbulu panjang di meja putih | Sumber tepi halus, bulu putih bawah mirip warna meja |
+| 03 | `03_rubik.jpg` | Kubus rubik | Sumber tepi tegas, objek kecil |
+| 04 | `04_tumbler.jpg` | Tumbler di meja putih | Sumber pasangan beracuan |
+| 05 | `05_latar_roster.jpg` | Dinding roster dan lantai marmer | Latar target |
+| 06 | `06_acuan_tumbler_meja.jpg` | Tumbler yang sama di meja kayu | Acuan foto nyata, kamera sama dengan 07 |
+| 07 | `07_latar_meja_kosong.jpg` | Meja kayu kosong | Latar target pasangan beracuan |
+| 08 | `08_latar_sofa_kulit.jpg` | Sofa kulit hitam | Latar target |
+| 09 | `09_mahkota_bulu.jpg` | Mahkota hias berbulu di sofa hitam | Sumber tepi sangat halus, latar sumber ramai |
+| 10 | `10_latar_sofa_abu.jpg` | Sofa kain abu | Latar target |
+
+Setiap foto memiliki frame `NN_nama_nrp.jpg` dengan tulisan 5054241007 dan tanggal 21 12 26. Foto 06 dan 07 diambil berurutan dari posisi kamera yang sama; selisih piksel latar keduanya hampir nol.
 
 1. Potret sendiri di kampus ITS atau lingkungan pribadi. Sebelum memindahkan kamera/objek dari lokasi, ambil frame pendamping dengan kertas bertuliskan **5054241007** dan tanggal pemotretan. Gunakan selembar kertas yang sama dan ganti tanggal bila sesi berbeda.
 2. Salin berkas asli lewat kabel, kartu memori atau unduhan kualitas asli. Simpan di `data/raw/`. Jika kamera menghasilkan HEIC, lebih mudah setel JPG sebelum mulai. Pertahankan EXIF dan format berkas asli. Buat turunan PNG di `output/`.
@@ -25,9 +27,9 @@ Ini rencana pemotretan. Nama berkas mengikuti `data/dataset.json`. Sesuaikan nam
 
 ## Trimap dan alpha acuan
 
-1. Jalankan `python prepare.py preview data/raw/01_tanaman.jpg output/tanaman_kerja.png`. Ukuran dan orientasinya mengikuti pipeline. Pertahankan ukuran tersebut saat mengedit di GIMP/Krita.
+1. Jalankan `python prepare.py preview data/raw/01_unta.jpg output/unta_kerja.png`. Ukuran dan orientasinya mengikuti pipeline. Pertahankan ukuran tersebut saat mengedit di GIMP/Krita.
 2. Untuk trimap, gunakan grayscale putih (255) pada inti FG, hitam (0) pada BG pasti, dan abu (128) untuk tepi campuran, bulu, daun tipis serta celah yang meragukan. Gunakan pensil tanpa antialias untuk trimap. Jika mulai dari siluet biner manual, buat pita awal dengan `prepare.py trimap`, lalu cek dan koreksi area ketiga kelas sebelum ekspor PNG.
-3. Pilih dua crop kerja 200 × 200 yang masing-masing melewati wilayah unknown. Ekspor crop sumber dengan `python prepare.py crop data/raw/01_tanaman.jpg output/tanaman_crop.png --xy 300 180` setelah menentukan koordinat tepi yang sesuai. Koordinat contoh di manifest sementara.
+3. Pilih dua crop kerja 200 × 200 yang masing-masing melewati wilayah unknown. Ekspor crop sumber dengan `python prepare.py crop data/raw/01_unta.jpg output/unta_crop.png --xy 100 100` setelah menentukan koordinat tepi yang sesuai. Koordinat contoh di manifest sementara.
 4. Di layer terpisah, lukis alpha grayscale 200 × 200 secara teliti sambil melihat foto pada pembesaran tinggi. Hitam untuk BG, putih untuk FG opak, nilai antara untuk piksel campuran. Beberapa pendekatan manual yang bisa dipakai ialah jalur subpiksel dengan antialias dan kuas abu tipis untuk helai semitransparan. Simpan file yang disebut di `alpha_gt.file`. Kerjakan sebelum membuka matte prediksi, lalu catat cara dan ketidakpastian anotasi.
 5. Catat loncatan intensitas, bagian semi-transparan, lubang, dan hubungan tepi dengan bayangan di logbook. Uji lebih dari satu zoom bila ada halo di luar crop utama.
 
