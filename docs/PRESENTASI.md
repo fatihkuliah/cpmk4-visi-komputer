@@ -2,7 +2,7 @@
 
 Muhammad Fatih Al Fawwaz · NRP 5054241007 · EA234503 Visi Komputer
 
-Naskah mengikuti susunan 14 slide dari soal. Pindahkan ke `IF_PPT_Template_1` ketika template tersedia. Isi hasil dengan data personal dan ekspor versi PPTX serta PDF.
+Naskah mengikuti susunan 14 slide dari soal. Deck jadi: [Presentasi_CPMK4_5054241007.pptx](Presentasi_CPMK4_5054241007.pptx) dan PDF-nya, memakai template TC. Kotak kuning bertanda [ISI] menunggu anotasi alpha dan suara responden.
 
 | Slide dan layout wajib | Isi slide dan bahan |
 | --- | --- |
