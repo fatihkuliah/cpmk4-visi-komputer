@@ -30,6 +30,8 @@ Perintah terakhir mengunduh AlexNet untuk LPIPS satu kali, sekitar 233 MiB. PyMa
 
 ### Notebook visual
 
+Untuk presentasi, buka [Matting_Sederhana.ipynb](Matting_Sederhana.ipynb): seluruh metode ditulis singkat di notebook (±120 baris), dicek sama dengan `matting/methods.py`, lalu dijalankan pada satu contoh. Web UI untuk mencoba foto, mask, dan latar sendiri: `python app.py`, lalu buka http://127.0.0.1:7860.
+
 Buka [Matting_Compositing.ipynb](Matting_Compositing.ipynb) untuk melihat alur dari trimap dan alpha matte hingga komposit, zoom, metrik, dan ablation.
 
 ```bash

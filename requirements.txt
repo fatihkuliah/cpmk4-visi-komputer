@@ -9,3 +9,4 @@ matplotlib==3.10.3
 lpips==0.1.4
 torch==2.7.1
 torchvision==0.22.1
+gradio==6.34.0
