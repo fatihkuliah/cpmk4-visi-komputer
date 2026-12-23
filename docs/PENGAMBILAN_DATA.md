@@ -39,4 +39,4 @@ Setiap foto memiliki frame `NN_nama_nrp.jpg` dengan tulisan 5054241007 dan tangg
 
 1. Jalankan eksperimen. Bagikan folder `output/experiment/survey/` kepada setidaknya lima orang. Folder memuat halaman `index.html` dan PNG A–D. Simpan `survey_key.csv` untuk rekap setelah tanggapan diterima.
 2. Gunakan satu ID anonim untuk setiap responden. Minta pilihan A–D per set. Salin jawabannya ke `data/votes.csv` memakai header `data/votes.template.csv`. Urutan metode diacak per set dengan seed tetap dan sama bagi semua responden.
-3. Jalankan `python run_all.py --votes data/votes.csv`. Laporkan jumlah responden, tabel suara per kasus, total suara, dan alasan pilihan yang diberi responden secara sukarela. Hindari menggeneralisasi dari sampel kecil.
+3. Jalankan `python run_all.py`. Laporkan jumlah responden, tabel suara per kasus, total suara, dan alasan pilihan yang diberi responden secara sukarela. Hindari menggeneralisasi dari sampel kecil.

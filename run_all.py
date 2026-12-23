@@ -329,8 +329,9 @@ def experiment(args):
         write_csv(output / f"{name}.csv", rows)
     plot_ablation(output / "ablation.png", abl_rows)
     write_survey(output, survey, SEED)
-    if args.votes:
-        tally_votes(output, args.votes)
+    votes = args.votes or (ROOT / "data" / "votes.csv")
+    if args.votes or votes.exists():
+        tally_votes(output, votes)
     print(f"Tabel dan gambar tersimpan di {output}.")
 
 
@@ -341,7 +342,7 @@ def main():
     parser.add_argument("--manifest", type=Path, default=ROOT / "data" / "dataset.json")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument(
-        "--votes", type=Path, help="CSV tanggapan buta untuk rekap eksperimen."
+        "--votes", type=Path, help="CSV tanggapan buta (bawaan: data/votes.csv bila ada)."
     )
     commands = parser.add_subparsers(dest="command")
     preview = commands.add_parser(

@@ -20,7 +20,7 @@ Syarat video: wajah dan suara tampil sepanjang video, screen recording menjalank
 | 3:30–3:45 | Slide 13–14 | Penggunaan AI di deklarasi; foto milik sendiri tanpa GPS; etika. |
 | 3:45–5:15 | Terminal → web UI | `python app.py` → drag & drop `foto.jpg`, `mask.png`, `latar.jpg` dari `demo/1_burung_gelap` → **Proses**. Tunjukkan alpha dan empat hasil. Ubah **Level piramida** 4 → 6, ucapkan prediksi dulu, **Proses**, bandingkan. |
 | 5:15–7:15 | `Matting.ipynb` bagian 6 | `gaussian_pyr`, `laplacian_pyr`, `pyramid_blend` baris per baris (naskah di bawah). |
-| 7:15–7:30 | Terminal | `python run_all.py --votes data/votes.csv` mereproduksi semua hasil. Terima kasih. |
+| 7:15–7:30 | Terminal | `python run_all.py` mereproduksi semua hasil. Terima kasih. |
 
 ## Naskah fungsi inti
 

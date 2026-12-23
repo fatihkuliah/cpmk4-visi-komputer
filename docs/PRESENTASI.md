@@ -2,7 +2,7 @@
 
 Muhammad Fatih Al Fawwaz · NRP 5054241007 · EA234503 Visi Komputer
 
-Naskah mengikuti susunan 14 slide dari soal. Deck jadi: [Presentasi_CPMK4_5054241007.pptx](Presentasi_CPMK4_5054241007.pptx) dan PDF-nya, memakai template TC. Angka di slide berasal dari `output/experiment/` hasil `run_all.py --votes data/votes.csv`.
+Naskah mengikuti susunan 14 slide dari soal. Deck jadi: [Presentasi_CPMK4_5054241007.pptx](Presentasi_CPMK4_5054241007.pptx) dan PDF-nya, memakai template TC. Angka di slide berasal dari `output/experiment/` hasil `run_all.py`.
 
 | Slide dan layout wajib | Isi slide dan bahan |
 | --- | --- |
