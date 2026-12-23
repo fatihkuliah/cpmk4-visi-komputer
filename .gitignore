@@ -14,3 +14,4 @@ output/
 
 # Arsip foto asli tetap lokal
 /data/*.zip
+data/ppt/
