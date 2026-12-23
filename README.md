@@ -41,7 +41,7 @@ Jalankan **Run All** dari kernel Python 3.12 proyek. Notebook terbuka dengan kas
 
 ### Eksperimen dengan foto personal
 
-Siapkan **10 foto asli minimum + satu frame NRP bertanggal per foto** dengan EXIF asli di `data/raw/`. Lihat [daftar pemotretan dan panduan anotasi](docs/PENGAMBILAN_DATA.md). Manifest [data/dataset.json](data/dataset.json) berisi 10 foto dan lima kasus: `unta`, `burung`, `rubik`, `tumbler` (beracuan foto 06), dan `mahkota`. Trimap ada di `data/annotations/`. Dua anotasi alpha 200 × 200 (`unta_alpha.png`, `burung_alpha.png`) dilukis manual dari crop di `output/anotasi/`. Foto eksternal, jika diperlukan sebagai pembanding tambahan, harus berawalan `ext_`.
+Siapkan **10 foto asli minimum + satu frame NRP bertanggal per foto** dengan EXIF asli di `data/raw/`. Lihat [daftar pemotretan dan panduan anotasi](docs/PENGAMBILAN_DATA.md). Manifest [data/dataset.json](data/dataset.json) berisi 12 foto dan tujuh kasus: `unta`, `burung`, `rubik`, `tumbler` (beracuan foto 06), `mahkota`, serta `unta_gelap` dan `rubik_gelap` (latar ruang gelap, ditambahkan 23 Des setelah survei ditutup sehingga `survey: false`). Trimap ada di `data/annotations/`. Dua anotasi alpha 200 × 200 (`unta_alpha.png`, `burung_alpha.png`) dilukis manual dari crop di `output/anotasi/`. Foto eksternal, jika diperlukan sebagai pembanding tambahan, harus berawalan `ext_`.
 
 ```bash
 python run_all.py
@@ -60,7 +60,7 @@ Hasil tersimpan di `output/experiment/`. Untuk manifest lain, jalankan `python r
 | `<kasus>/alpha_evaluation.png`, `ablation_zoom.png` | Visual alpha manual vs prediksi pada dua crop dan detail perubahan tepi pada pasangan beracuan. |
 | `survey/index.html`, `survey_key.csv` | Gambar penilaian buta dengan urutan metode diacak per set. Setelah ≥5 responden, reproduksi tabel suara dengan `python run_all.py --votes data/votes.csv`. |
 
-Ukuran kerja ditetapkan di manifest. `placement: [x, y, width]` memakai piksel kanvas target setelah resize, dengan titik asal di kiri atas. Crop `alpha_gt.xy` memakai piksel foto sumber setelah orientasi EXIF dan resize. `zoom: [x, y, width, height]` memakai piksel kanvas target. Lima kasus mencakup tiga sumber bertepi halus (unta, burung, mahkota) dan tiga pasangan dengan perbedaan pencahayaan. Acuan komposit harus menampilkan objek yang sama di lokasi target dengan geometri kamera yang sedekat mungkin. Perbedaan pose, skala, atau cahaya dapat memengaruhi skor.
+Ukuran kerja ditetapkan di manifest. `placement: [x, y, width]` memakai piksel kanvas target setelah resize, dengan titik asal di kiri atas. Crop `alpha_gt.xy` memakai piksel foto sumber setelah orientasi EXIF dan resize. `zoom: [x, y, width, height]` memakai piksel kanvas target. Tujuh kasus mencakup tiga sumber bertepi halus (unta, burung, mahkota), tiga pasangan dengan perbedaan cahaya ringan, dan dua pasangan dengan perbedaan cahaya nyata (ruang terang → ruang gelap). Acuan komposit harus menampilkan objek yang sama di lokasi target dengan geometri kamera yang sedekat mungkin. Perbedaan pose, skala, atau cahaya dapat memengaruhi skor.
 
 ### Demo dengan input baru
 
@@ -83,5 +83,5 @@ Gambar dibaca setelah orientasi EXIF. Demo menerima trimap PNG 0/128/255 atau ma
 
 - [Hipotesis prapercobaan](HIPOTESIS.md), [logbook](LOGBOOK.md), dan [deklarasi AI](AI_DECLARATION.md).
 - [Naskah 14 slide](docs/PRESENTASI.md) dan [alur video serta live demo](docs/DEMO.md).
-- **Izin foto** — Semua foto di `data/raw/` dipotret sendiri pada 21 Desember 2026 di lingkungan pribadi. Tidak ada orang lain yang tampak; yang terlihat hanya tangan pemotret di beberapa frame NRP. Foto tidak memuat metadata GPS.
-- **Status** — Data personal (10 foto + 10 frame NRP), trimap, penempatan, zoom, dua anotasi alpha manual (`unta_alpha.png`, `burung_alpha.png`), survei 15 responden (`data/votes.csv`, anonim), serta PPTX/PDF di `docs/` sudah tersedia. `python run_all.py --votes data/votes.csv` mereproduksi semua tabel dan gambar di `output/experiment/`. Yang belum: video berwajah/bersuara. Repositori pengumpulan disiapkan di GitHub dengan akses privat. Beri akses kepada akun dosen yang ditentukan sebelum mengirim tautannya lewat myITS.
+- **Izin foto** — Semua foto di `data/raw/` dipotret sendiri pada 21 dan 23 Desember 2026 di lingkungan pribadi. Tidak ada orang lain yang tampak; yang terlihat hanya tangan pemotret di beberapa frame NRP. Foto tidak memuat metadata GPS.
+- **Status** — Data personal (12 foto + 12 frame NRP), trimap, penempatan, zoom, dua anotasi alpha manual (`unta_alpha.png`, `burung_alpha.png`), survei 15 responden (`data/votes.csv`, anonim), serta PPTX/PDF di `docs/` sudah tersedia. `python run_all.py --votes data/votes.csv` mereproduksi semua tabel dan gambar di `output/experiment/`. Yang belum: video berwajah/bersuara. Repositori pengumpulan disiapkan di GitHub dengan akses privat. Beri akses kepada akun dosen yang ditentukan sebelum mengirim tautannya lewat myITS.

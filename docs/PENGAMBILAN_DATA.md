@@ -2,7 +2,7 @@
 
 ## Daftar foto (dipotret 21 Desember 2026)
 
-Semua foto diambil dengan HP 2209116AG pada 21 Desember 2026 pukul 14.41–15.00 WIB, dalam ruangan dan di area rumah. Tidak ada orang yang tampak kecuali tangan pemotret di beberapa frame NRP. Nama asli dari kamera tercatat di [data/DAFTAR_FOTO.csv](../data/DAFTAR_FOTO.csv). Dataset 16 Desember diarsipkan di `data/lama/` karena belum memiliki latar kosong untuk pasangan beracuan.
+Foto 01–10 diambil dengan HP 2209116AG pada 21 Desember 2026 pukul 14.41–15.00 WIB, dalam ruangan dan di area rumah. Foto 11–12 diambil 23 Desember 2026 pukul 08.16–08.23 untuk memenuhi syarat pasangan dengan perbedaan pencahayaan nyata (L rata-rata 64 vs 28). Metadata GPS kedua foto dihapus tanpa mengubah piksel; EXIF lain tetap. Tidak ada orang yang tampak kecuali tangan pemotret di beberapa frame NRP. Nama asli dari kamera tercatat di [data/DAFTAR_FOTO.csv](../data/DAFTAR_FOTO.csv). Dataset 16 Desember diarsipkan di `data/lama/` karena belum memiliki latar kosong untuk pasangan beracuan.
 
 | No. | Foto utama | Isi | Peran |
 | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ Semua foto diambil dengan HP 2209116AG pada 21 Desember 2026 pukul 14.41–15.00
 | 08 | `08_latar_sofa_kulit.jpg` | Sofa kulit hitam | Latar target |
 | 09 | `09_mahkota_bulu.jpg` | Mahkota hias berbulu di sofa hitam | Sumber tepi sangat halus, latar sumber ramai |
 | 10 | `10_latar_sofa_abu.jpg` | Sofa kain abu | Latar target |
+| 11 | `11_latar_semen_terang.jpg` | Sudut dinding semen, terang (23 Des 08.16) | Pembanding kondisi terang di lokasi yang sama |
+| 12 | `12_latar_semen_gelap.jpg` | Sudut dinding semen yang sama, lampu mati (23 Des 08.23) | Latar target beda cahaya nyata untuk unta dan rubik |
 
 Setiap foto memiliki frame `NN_nama_nrp.jpg` dengan tulisan 5054241007 dan tanggal 21 12 26. Foto 06 dan 07 diambil berurutan dari posisi kamera yang sama; selisih piksel latar keduanya hampir nol.
 
