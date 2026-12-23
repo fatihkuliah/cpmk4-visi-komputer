@@ -67,9 +67,9 @@ with gr.Blocks(title="Matting & Compositing · 5054241007") as ui:
     drop = gr.File(label="Drag & drop foto, mask, dan latar sekaligus (nama file berisi 'mask' dan 'latar'/'bg')",
                    file_count="multiple", file_types=["image"])
     with gr.Row():
-        photo = gr.Image(label="Foto objek", type="numpy", image_mode="RGB")
-        mask = gr.Image(label="Mask / trimap", type="numpy", image_mode="L")
-        background = gr.Image(label="Latar", type="numpy", image_mode="RGB")
+        photo = gr.Image(label="Foto objek", type="numpy", image_mode="RGB", format="png")
+        mask = gr.Image(label="Mask / trimap", type="numpy", image_mode="L", format="png")
+        background = gr.Image(label="Latar", type="numpy", image_mode="RGB", format="png")
     with gr.Row():
         with gr.Column():
             levels = gr.Slider(1, 6, value=4, step=1, label="Level piramida")
