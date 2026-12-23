@@ -8,18 +8,19 @@ Syarat video: wajah dan suara tampil sepanjang video, screen recording menjalank
 - Sudah terbuka: terminal di folder repo (`.venv` aktif, `app.py` belum dijalankan), `Matting.ipynb` (sudah dijalankan), PDF presentasi.
 - Rekam per bagian, gabungkan. Unggah YouTube *Unlisted* atau Drive "siapa saja dengan link"; uji di jendela incognito.
 
-## Alur 7 menit
+## Alur 7,5 menit: PPT dulu, lalu demo dan kode
 
 | Waktu | Layar | Isi |
 |---|---|---|
 | 0:00–0:30 | Slide 1–2 | Nama, NRP 5054241007. D1 = 7 → Track M; D2 = 0 → Laplacian pyramid buatan sendiri; D3 = 0 → closed-form matting + trimap. |
-| 0:30–1:00 | Slide 3 | 12 foto sendiri + frame NRP, EXIF asli; 3 objek berbulu; 2 pasangan beda cahaya (ruang terang vs gelap). |
-| 1:00–2:30 | Terminal → web UI | Jalankan `python app.py`, buka http://127.0.0.1:7860. Drag & drop `foto.jpg`, `mask.png`, `latar.jpg` dari `demo/1_burung_gelap` → **Proses**. Jelaskan sambil menunggu: mask → trimap → closed-form → alpha → empat komposit. Tunjukkan alpha dan keempat hasil. |
-| 2:30–3:00 | Web UI | Ubah **Level piramida** 4 → 6. Ucapkan prediksi dulu: tepi pyramid lebih kabur karena alpha level kasar sangat blur. **Proses**, bandingkan. |
-| 3:00–5:00 | `Matting.ipynb` bagian 6 | Jelaskan `gaussian_pyr`, `laplacian_pyr`, `pyramid_blend` baris per baris (naskah di bawah). |
-| 5:00–6:15 | Slide 7–10 | Feather tanpa Lab terbaik (LPIPS 0,139; 53/75 suara). MSE alpha unta 0,0043, burung 0,0070. Ablation: level naik → lebih buruk. H1 terdukung; H2–H4 tidak, masing-masing satu alasan. |
-| 6:15–6:45 | Slide 11–12 | Tumbler kabur: *color bleeding* pita frekuensi rendah. Mahkota: asumsi *color line* closed-form gagal di latar ramai. Burung abu: Lab ikut menyamakan kanal a → koreksi L saja. |
-| 6:45–7:00 | Slide 13–14 | Penggunaan AI ada di deklarasi; foto milik sendiri tanpa GPS; `python run_all.py --votes data/votes.csv` mereproduksi semua hasil. |
+| 0:30–1:00 | Slide 3–4 | 12 foto sendiri + frame NRP, EXIF asli; 3 objek berbulu; 2 pasangan beda cahaya. Empat hipotesis ditulis 16 Des sebelum eksperimen. |
+| 1:00–1:45 | Slide 5–6 | Pipeline: trimap → closed-form (alpha, F) → feather atau pyramid → opsional Lab. Rumus I = αF + (1 − α)B. |
+| 1:45–3:00 | Slide 7–10 | Feather tanpa Lab terbaik (LPIPS 0,139; 53/75 suara). MSE alpha unta 0,0043, burung 0,0070. Ablation: level naik → lebih buruk. H1 terdukung; H2–H4 tidak, masing-masing satu alasan. |
+| 3:00–3:30 | Slide 11–12 | Tumbler kabur: *color bleeding* pita frekuensi rendah. Mahkota: asumsi *color line* gagal di latar ramai. Burung abu: Lab ikut menyamakan kanal a → koreksi L saja. |
+| 3:30–3:45 | Slide 13–14 | Penggunaan AI di deklarasi; foto milik sendiri tanpa GPS; etika. |
+| 3:45–5:15 | Terminal → web UI | `python app.py` → drag & drop `foto.jpg`, `mask.png`, `latar.jpg` dari `demo/1_burung_gelap` → **Proses**. Tunjukkan alpha dan empat hasil. Ubah **Level piramida** 4 → 6, ucapkan prediksi dulu, **Proses**, bandingkan. |
+| 5:15–7:15 | `Matting.ipynb` bagian 6 | `gaussian_pyr`, `laplacian_pyr`, `pyramid_blend` baris per baris (naskah di bawah). |
+| 7:15–7:30 | Terminal | `python run_all.py --votes data/votes.csv` mereproduksi semua hasil. Terima kasih. |
 
 ## Naskah fungsi inti
 
