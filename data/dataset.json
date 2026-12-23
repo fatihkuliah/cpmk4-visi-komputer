@@ -65,6 +65,18 @@
       "frame": "06_acuan_tumbler_meja_nrp.jpg",
       "fine_edge": false,
       "label": "acuan_tumbler_meja"
+    },
+    "B05": {
+      "image": "11_latar_semen_terang.jpg",
+      "frame": "11_latar_semen_terang_nrp.jpg",
+      "fine_edge": false,
+      "label": "latar_semen_terang"
+    },
+    "B06": {
+      "image": "12_latar_semen_gelap.jpg",
+      "frame": "12_latar_semen_gelap_nrp.jpg",
+      "fine_edge": false,
+      "label": "latar_semen_gelap"
     }
   },
   "cases": [
@@ -172,6 +184,44 @@
         300,
         300
       ]
+    },
+    {
+      "id": "unta_gelap",
+      "source": "F01",
+      "background": "B06",
+      "lighting_mismatch": true,
+      "trimap": "unta_trimap.png",
+      "placement": [
+        160,
+        575,
+        480
+      ],
+      "zoom": [
+        200,
+        560,
+        300,
+        300
+      ],
+      "survey": false
+    },
+    {
+      "id": "rubik_gelap",
+      "source": "F03",
+      "background": "B06",
+      "lighting_mismatch": true,
+      "trimap": "rubik_trimap.png",
+      "placement": [
+        330,
+        816,
+        240
+      ],
+      "zoom": [
+        300,
+        780,
+        300,
+        260
+      ],
+      "survey": false
     }
   ]
 }

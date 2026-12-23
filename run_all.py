@@ -245,7 +245,8 @@ def experiment(args):
             settings["feather"],
             settings["ring"],
         )
-        survey[name] = results
+        if case.get("survey", True):  # kasus tambahan setelah survei ditutup tidak masuk set buta
+            survey[name] = results
         save(root / "matte.png", as_u8(alpha))
         for method, result in results.items():
             save(root / f"{method}.png", result)
