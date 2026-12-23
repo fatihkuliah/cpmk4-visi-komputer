@@ -19,7 +19,7 @@ Foto 01–10 diambil dengan HP 2209116AG pada 21 Desember 2026 pukul 14.41–15.
 | 11 | `11_latar_semen_terang.jpg` | Sudut dinding semen, terang (23 Des 08.16) | Pembanding kondisi terang di lokasi yang sama |
 | 12 | `12_latar_semen_gelap.jpg` | Sudut dinding semen yang sama, lampu mati (23 Des 08.23) | Latar target beda cahaya nyata untuk unta dan rubik |
 
-Setiap foto memiliki frame `NN_nama_nrp.jpg` dengan tulisan 5054241007 dan tanggal 21 12 26. Foto 06 dan 07 diambil berurutan dari posisi kamera yang sama; selisih piksel latar keduanya hampir nol.
+Setiap foto memiliki frame `NN_nama_nrp.jpg` dengan tulisan 5054241007 dan tanggal pemotretan (21 12 26 untuk foto 01–10, 23 12 26 untuk foto 11–12). Foto 06 dan 07 diambil berurutan dari posisi kamera yang sama; selisih piksel latar keduanya hampir nol.
 
 1. Potret sendiri di kampus ITS atau lingkungan pribadi. Sebelum memindahkan kamera/objek dari lokasi, ambil frame pendamping dengan kertas bertuliskan **5054241007** dan tanggal pemotretan. Gunakan selembar kertas yang sama dan ganti tanggal bila sesi berbeda.
 2. Salin berkas asli lewat kabel, kartu memori atau unduhan kualitas asli. Simpan di `data/raw/`. Jika kamera menghasilkan HEIC, lebih mudah setel JPG sebelum mulai. Pertahankan EXIF dan format berkas asli. Buat turunan PNG di `output/`.
