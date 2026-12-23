@@ -39,6 +39,6 @@ Tiap folder berisi `foto.jpg`, `mask.png`, dan `latar.jpg` (900 × 1200, mask su
 
 ## Catatan
 
-- Mask harus seukuran foto asli atau foto kerja. Mask hitam-putih (0/255) otomatis dijadikan trimap dengan pita `--mask-radius` (default 6 px di terminal, slider \"Pita mask\" 10 px di web UI).
+- Mask harus seukuran foto asli atau foto kerja. Mask hitam-putih (0/255) otomatis dijadikan trimap dengan pita `--mask-radius` (default 6 px di terminal, slider "Pita mask" 10 px di web UI).
 - Mask yang terlalu lebar membawa warna latar lama (cincin putih meja pada burung). Lebih baik mask sedikit di dalam objek; pita unknown yang mengisi tepi.
 - Jika latar dari dosen jauh lebih kecil, turunkan `--placement` atau biarkan default.
