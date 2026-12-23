@@ -1,36 +1,41 @@
-# Video dan live demo
+# Video (maks. 8 menit) dan live demo
 
-## Video maksimal 8 menit
+Syarat video: wajah dan suara tampil sepanjang video, screen recording menjalankan kode (input → proses → output), dan satu fungsi inti dijelaskan baris per baris.
 
-Wajah dan suara Muhammad Fatih Al Fawwaz harus tampil. Gunakan screen recording dengan webcam kecil dan rekam urutan foto + trimap → perintah → proses → file hasil.
+## Persiapan
 
-| Waktu | Yang ditampilkan dan dijelaskan |
-| --- | --- |
-| 0:00–0:35 | Identitas, NRP 5054241007, Track M, Laplacian pyramid, closed-form matting. |
-| 0:35–1:25 | Foto asli, frame NRP, EXIF, dua jenis tantangan, dan cara mengambil foto acuan. |
-| 1:25–2:40 | Jalankan `python run_all.py demo foto.jpg trimap.png --background latar.jpg --levels 4`. Buka alpha matte, grid, dan zoom. |
-| 2:40–4:30 | Buka `pyramid_blend` di `matting/methods.py`. Jelaskan setiap langkah dan tunjukkan direkonstruksinya detail dari kasar ke halus. |
-| 4:30–5:45 | Ulangi dengan `--levels 6 --out output/demo_6`. Prediksi dampaknya pada halo, tunjukkan hasil aktual dan beri alasan jika berbeda. |
-| 5:45–7:20 | Laporkan metrik personal, satu contoh kasus gagal, dan hasil ablation. Hubungkan kesimpulan dengan hipotesis. |
-| 7:20–7:50 | Sebut penggunaan AI dan satu perbaikan yang bisa dibuktikan, izin foto, dan lokasi README. |
+- OBS: tangkapan layar + webcam kecil di pojok. Font terminal/editor diperbesar.
+- Sudah terbuka: terminal di folder repo (`.venv` aktif), `Matting.ipynb` (sudah dijalankan), PDF presentasi.
+- Rekam per bagian, gabungkan. Unggah YouTube *Unlisted* atau Drive "siapa saja dengan link"; uji di jendela incognito.
 
-## Penjelasan fungsi inti
+## Alur 7 menit
 
-- Guard di awal `pyramid_blend` memastikan level valid terhadap ukuran input.
-- `laplacian_pyramid` membentuk dua daftar band. Setiap band menyimpan detail yang hilang setelah `pyrDown` dan `pyrUp`. Elemen terakhir menyimpan versi low-pass.
-- `gaussian_pyramid(alpha, levels)` menghasilkan mask yang lebih halus pada skala kasar. `[..., None]` menambah dimensi kanal agar bobot 2D dapat dikalikan dengan RGB.
-- Pada setiap level, campur `weight * fg + (1 - weight) * bg`. Tepi halus dan transisi warna frekuensi rendah tercampur pada skalanya masing-masing.
-- Mulai dari residual dan tambahkan band detail setelah setiap `pyrUp`. `dstsize` menyamakan ukuran dengan level tujuan termasuk input berdimensi ganjil. Klip RGB setelah seluruh level direkonstruksi.
+| Waktu | Layar | Isi |
+|---|---|---|
+| 0:00–0:30 | Slide 1–2 | Nama, NRP 5054241007. D1 = 7 → Track M; D2 = 0 → Laplacian pyramid buatan sendiri; D3 = 0 → closed-form matting + trimap. |
+| 0:30–1:00 | Slide 3 | 12 foto sendiri + frame NRP, EXIF asli; 3 objek berbulu; 2 pasangan beda cahaya (ruang terang vs gelap). |
+| 1:00–2:30 | Terminal | `python run_all.py demo demo/1_burung_gelap/foto.jpg demo/1_burung_gelap/mask.png --background demo/1_burung_gelap/latar.jpg --max-side 1200 --out output/video` → buka `grid.png`. Jelaskan: mask → trimap → closed-form → alpha → empat komposit. |
+| 2:30–3:00 | Terminal | Ulangi dengan `--levels 6 --out output/video6`. Ucapkan prediksi dulu: tepi lebih kabur karena alpha level kasar sangat blur. Bandingkan dua grid. |
+| 3:00–5:00 | `Matting.ipynb` bagian 6 | Jelaskan `gaussian_pyr`, `laplacian_pyr`, `pyramid_blend` baris per baris (naskah di bawah). |
+| 5:00–6:15 | Slide 7–10 | Feather tanpa Lab terbaik (LPIPS 0,139; 53/75 suara). MSE alpha unta 0,0043, burung 0,0070. Ablation: level naik → lebih buruk. H1 terdukung; H2–H4 tidak, masing-masing satu alasan. |
+| 6:15–6:45 | Slide 11–12 | Tumbler kabur: *color bleeding* pita frekuensi rendah. Mahkota: asumsi *color line* closed-form gagal di latar ramai. Burung abu: Lab ikut menyamakan kanal a → koreksi L saja. |
+| 6:45–7:00 | Slide 13–14 | Penggunaan AI ada di deklarasi; foto milik sendiri tanpa GPS; `python run_all.py --votes data/votes.csv` mereproduksi semua hasil. |
 
-## Latihan tanya jawab
+## Naskah fungsi inti
 
-| Pertanyaan | Pokok jawaban |
-| --- | --- |
-| Mengapa harus ada tiga wilayah trimap? | FG dan BG pasti menjadi kendala. Wilayah unknown adalah piksel yang α-nya diperkirakan dari hubungan warna lokal. |
-| Apa yang terjadi bila pita unknown menelan seluruh objek kecil? | Inti FG bisa hilang akibat erosi. Kecilkan radius atau beri label FG secara manual. Periksa juga bahwa area unknown masih melewati tepi yang dicari. |
-| Mengapa ukur statistik Lab pada cincin BG? | Latar dekat objek relevan untuk transisi visual. Cincin bertekstur kuat atau berpencahayaan campur dapat menarik statistik menjauh dari tampilan alami objek. |
-| Mengapa level 1 berbeda dari baseline? | Level 1 mencampur dengan alpha tanpa Gaussian feather eksplisit. Baseline melembutkan alpha terlebih dahulu. |
-| Mengapa PSNR bisa kalah padahal gambar dipilih responden? | Pergeseran kecil, bayangan, dan exposure mengubah galat piksel. Preferensi realisme juga dipengaruhi bentuk tepi, warna, dan persepsi manusia. |
-| Apa yang perlu dicari saat zoom? | Halo, hilangnya bulu/daun, kebocoran warna sumber, atau objek terlihat melayang akibat bayangan yang tidak ikut dipindahkan. |
+- `gaussian_pyr`: `cv2.pyrDown` = blur Gaussian lalu perkecil setengah, diulang per level.
+- `laplacian_pyr`: level kecil diperbesar `cv2.pyrUp` (buram); gambar tajam dikurangi versi buram = detail level itu. Level terakhir = gambar terkecil (warna dan cahaya umum).
+- `pyramid_blend`: F dan B → piramida Laplacian, alpha → piramida Gaussian. Tiap level `α·F + (1−α)·B`: level halus alpha tajam (tepi rapi), level kasar alpha blur (transisi halus). Rekonstruksi dari level terkecil: `pyrUp` lalu tambah detail level berikutnya; `np.clip` ke 0–1.
+- Dari OpenCV hanya `pyrDown`/`pyrUp`; susunan piramida, campuran per level, dan rekonstruksi ditulis sendiri.
 
-Alokasi demo langsung sekitar 4 menit untuk input baru dan satu perubahan parameter, lalu 6 menit untuk tanya jawab. Siapkan terminal repo, venv aktif, dan file contoh untuk pemanasan sebelum dosen memberi input baru.
+## Live demo (input dari dosen)
+
+1. `python app.py` → drag & drop foto, mask, latar → **Proses**. Cadangan: `run_all.py demo <foto> <mask> --background <latar>` (lihat `demo/README.md`).
+2. Saat diminta ubah parameter, ucapkan prediksi sebelum menekan Proses, lalu rujuk fungsi yang mengubahnya:
+
+| Parameter | Prediksi | Kode |
+|---|---|---|
+| Level naik | Tepi pyramid kabur, warna latar meluber | `pyramid_blend` |
+| Feather naik / 0 | Tepi lebih lembut / tajam seperti gunting | `alpha_blend` |
+| Cincin Lab | Acuan warna latar lebih luas / lebih lokal | `harmonisasi_lab` |
+| Pita mask naik | Bulu lebih tertangkap, tetapi warna latar lama bisa ikut | `buat_trimap` |
