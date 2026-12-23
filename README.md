@@ -30,7 +30,7 @@ Perintah terakhir mengunduh AlexNet untuk LPIPS satu kali, sekitar 233 MiB. PyMa
 
 ### Notebook visual
 
-Buka [Matting.ipynb](Matting.ipynb). Seluruh metode ditulis singkat di notebook (±120 baris), dicek sama dengan `matting/methods.py`, lalu dijalankan pada satu contoh. Ubah path dan parameter di sel terakhir untuk foto lain.
+Buka [Matting.ipynb](Matting.ipynb). Metode ditulis singkat di notebook dan dicek sama dengan `matting/methods.py`. Notebook lalu memproses ketujuh kasus (grid + zoom), menghitung SAD/MSE alpha dan PSNR/SSIM/LPIPS, serta menampilkan tabel Lab, ablation, dan survei dari `run_all.py`. Sel terakhir untuk mencoba foto lain.
 
 ```bash
 uv pip install jupyterlab
