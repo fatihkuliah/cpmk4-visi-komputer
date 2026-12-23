@@ -3,9 +3,12 @@
 Hanya antarmuka; metodenya dari matting/ (sama dengan run_all.py dan notebook).
 """
 
+from pathlib import Path
+
 import cv2
 import gradio as gr
 import numpy as np
+from PIL import Image, ImageOps
 
 from matting.imaging import make_trimap, working_image
 from run_all import run_case
@@ -19,6 +22,18 @@ def to_trimap(mask, radius):
     else:
         mask = np.where(mask > 200, 255, np.where(mask < 50, 0, 128)).astype(np.uint8)
     return np.where(mask == 128, 0.5, mask / 255)
+
+
+def assign_files(files):
+    """Drop 3 file sekaligus: nama berisi mask/trimap -> mask, latar/background/bg -> latar, sisanya foto."""
+    slots = {"foto": None, "mask": None, "latar": None}
+    for f in files or []:
+        name = Path(f).stem.lower()
+        key = "mask" if any(k in name for k in ("mask", "trimap")) else (
+            "latar" if any(k in name for k in ("latar", "background", "bg")) else "foto")
+        img = ImageOps.exif_transpose(Image.open(f))
+        slots[key] = np.asarray(img.convert("L" if key == "mask" else "RGB"))
+    return [gr.update() if v is None else v for v in slots.values()]
 
 
 def process(photo, mask, background, levels, feather, ring, radius, width, cx, bottom):
@@ -49,6 +64,8 @@ def process(photo, mask, background, levels, feather, ring, radius, width, cx, b
 
 with gr.Blocks(title="Matting & Compositing · 5054241007") as ui:
     gr.Markdown("## Matting & Compositing — closed-form matting, feathering, Laplacian pyramid, harmonisasi Lab")
+    drop = gr.File(label="Drag & drop foto, mask, dan latar sekaligus (nama file berisi 'mask' dan 'latar'/'bg')",
+                   file_count="multiple", file_types=["image"])
     with gr.Row():
         photo = gr.Image(label="Foto objek", type="numpy", image_mode="RGB")
         mask = gr.Image(label="Mask / trimap", type="numpy", image_mode="L")
@@ -86,6 +103,7 @@ with gr.Blocks(title="Matting & Compositing · 5054241007") as ui:
         [photo, mask, background, width, cx, bottom],
         label="Contoh input demo",
     )
+    drop.upload(assign_files, drop, [photo, mask, background])
     run.click(process, [photo, mask, background, levels, feather, ring, radius, width, cx, bottom], outputs)
 
 if __name__ == "__main__":

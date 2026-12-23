@@ -14,7 +14,7 @@ Tiap folder berisi `foto.jpg`, `mask.png`, dan `latar.jpg` (900 × 1200, mask su
 | `4_rubik_meja` | trimap | Coba level 6: warna meluber |
 | `5_unta_gelap` | trimap | Beda cahaya nyata; Lab menyatukan objek |
 
-**Web UI:** `.venv/bin/python app.py` → buka http://127.0.0.1:7860 → klik salah satu baris di "Contoh input demo" → **Proses**. Atau upload tiga file dari folder di atas.
+**Web UI:** `.venv/bin/python app.py` → buka http://127.0.0.1:7860 → drag & drop ketiga file dari satu folder demo ke kotak paling atas (otomatis terisi ke Foto/Mask/Latar), atau klik baris di "Contoh input demo", lalu **Proses**.
 
 **Terminal:**
 ```bash
