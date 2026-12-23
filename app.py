@@ -73,8 +73,18 @@ with gr.Blocks(title="Matting & Compositing · 5054241007") as ui:
             gr.Image(label="Pyramid + Lab"),
         ]
     gr.Examples(
-        [["data/raw/01_unta.jpg", "data/annotations/unta_trimap.png", "data/raw/10_latar_sofa_abu.jpg"]],
-        [photo, mask, background],
+        [
+            [f"demo/{name}/foto.jpg", f"demo/{name}/mask.png", f"demo/{name}/latar.jpg", w, x, y]
+            for name, w, x, y in [
+                ("1_burung_gelap", 0.5, 0.5, 0.9),
+                ("2_mahkota_roster", 0.55, 0.5, 0.95),
+                ("3_tumbler_sofa", 0.35, 0.5, 0.95),
+                ("4_rubik_meja", 0.25, 0.5, 0.8),
+                ("5_unta_gelap", 0.55, 0.45, 0.95),
+            ]
+        ],
+        [photo, mask, background, width, cx, bottom],
+        label="Contoh input demo",
     )
     run.click(process, [photo, mask, background, levels, feather, ring, radius, width, cx, bottom], outputs)
 
