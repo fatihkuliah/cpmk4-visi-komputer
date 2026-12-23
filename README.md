@@ -30,16 +30,14 @@ Perintah terakhir mengunduh AlexNet untuk LPIPS satu kali, sekitar 233 MiB. PyMa
 
 ### Notebook visual
 
-Untuk presentasi, buka [Matting_Sederhana.ipynb](Matting_Sederhana.ipynb): seluruh metode ditulis singkat di notebook (±120 baris), dicek sama dengan `matting/methods.py`, lalu dijalankan pada satu contoh. Web UI untuk mencoba foto, mask, dan latar sendiri: `python app.py`, lalu buka http://127.0.0.1:7860.
-
-Buka [Matting_Compositing.ipynb](Matting_Compositing.ipynb) untuk melihat alur dari trimap dan alpha matte hingga komposit, zoom, metrik, dan ablation.
+Buka [Matting.ipynb](Matting.ipynb). Seluruh metode ditulis singkat di notebook (±120 baris), dicek sama dengan `matting/methods.py`, lalu dijalankan pada satu contoh. Ubah path dan parameter di sel terakhir untuk foto lain.
 
 ```bash
 uv pip install jupyterlab
-jupyter lab Matting_Compositing.ipynb
+jupyter lab Matting.ipynb
 ```
 
-Jalankan **Run All** dari kernel Python 3.12 proyek. Notebook terbuka dengan kasus `unta`. Ubah `CASE_ID` ke `burung`, `rubik`, `tumbler`, atau `mahkota` untuk kasus lain. Gunakan `python run_all.py` untuk menghasilkan laporan lengkap semua kasus.
+Web UI untuk mencoba foto, mask, dan latar sendiri: `python app.py`, lalu buka http://127.0.0.1:7860. Gunakan `python run_all.py` untuk menghasilkan laporan lengkap semua kasus.
 
 ### Eksperimen dengan foto personal
 
